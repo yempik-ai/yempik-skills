@@ -95,7 +95,7 @@ def check_dependency(module_name: str, package_name: str) -> dict[str, Any]:
 def check_playwright_browser() -> dict[str, Any]:
     """Check whether Chromium is available for Playwright-backed workflows."""
     try:
-        from playwright.sync_api import sync_playwright
+        from playwright_runtime import sync_playwright
     except Exception as exc:  # noqa: BLE001
         return {"ok": False, "error": str(exc)}
 
@@ -202,7 +202,7 @@ def verify_environment(target: str | None = None) -> dict[str, Any]:
     if missing_optional:
         checks["notes"].append(f"Missing optional packages: {', '.join(missing_optional)}.")
     if not missing_visual and not playwright_browser["ok"]:
-        checks["notes"].append("Playwright Chromium is unavailable, so visual analysis and PDF generation are not fully ready until `playwright install chromium` succeeds.")
+        checks["notes"].append("Playwright Chromium is unavailable, so visual analysis and PDF generation are not fully ready until `python scripts/playwright_runtime.py install chromium` succeeds.")
     if checks["capabilities"]["core_ready"] and not checks["capabilities"]["full_ready"]:
         checks["notes"].append("Core analysis workflows are ready. Extended visual, PDF, or Google API workflows remain degraded until the listed setup items are fixed.")
     if target and not checks["target"]["ok"]:
