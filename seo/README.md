@@ -347,6 +347,8 @@ Verify environment:
 python scripts/verify_environment.py --target https://example.com --json
 ```
 
+Visual and PDF workflows use the Node.js executable on your PATH. Set `PLAYWRIGHT_NODEJS_PATH` to select a different executable. Use Node.js 24 LTS or 26.15.1 and later on the 26.x line. The source distribution of Playwright omits the bundled Node.js binary.
+
 Bootstrap a clean runtime:
 
 ```bash

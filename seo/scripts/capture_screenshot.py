@@ -15,7 +15,8 @@ import sys
 from urllib.parse import ParseResult, urlparse
 
 try:
-    from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+    from playwright.sync_api import TimeoutError as PlaywrightTimeout
+    from playwright_runtime import sync_playwright
     PLAYWRIGHT_IMPORT_ERROR = None
 except ImportError as exc:
     sync_playwright = None
@@ -83,7 +84,7 @@ def capture_screenshot(
     if sync_playwright is None:
         result["error"] = (
             "Playwright is unavailable. Install with: "
-            "pip install playwright && playwright install chromium"
+            "python scripts/bootstrap_environment.py"
         )
         return result
 

@@ -34,7 +34,7 @@ else:
     MARKDOWN_IMPORT_ERROR = None
 
 try:
-    from playwright.sync_api import sync_playwright
+    from playwright_runtime import sync_playwright
 except ImportError as exc:
     sync_playwright = None
     PLAYWRIGHT_IMPORT_ERROR = exc

@@ -145,7 +145,7 @@ def bootstrap_environment(
 
     playwright_step = None
     if install_playwright_browser and visual_package_ready:
-        cmd = [str(venv_python), "-m", "playwright", "install"]
+        cmd = [str(venv_python), str(ROOT / "scripts" / "playwright_runtime.py"), "install"]
         if with_deps:
             cmd.append("--with-deps")
         cmd.append("chromium")
@@ -215,7 +215,7 @@ def main() -> int:
     """CLI entry point."""
     parser = argparse.ArgumentParser(description="Bootstrap a Codex SEO runtime environment")
     parser.add_argument("--venv", help="Virtualenv directory to create/use")
-    parser.add_argument("--skip-playwright-browser", action="store_true", help="Skip `playwright install chromium`")
+    parser.add_argument("--skip-playwright-browser", action="store_true", help="Skip `python scripts/playwright_runtime.py install chromium`")
     parser.add_argument("--with-deps", action="store_true", help="Pass --with-deps to Playwright install")
     parser.add_argument("--target", help="Optional URL to validate after bootstrap")
     parser.add_argument("--json", action="store_true", help="Output JSON")
